@@ -31,7 +31,7 @@ jobs:
         run: npm start
 
     #backend
-  backend - ci:
+  backend-ci:
     name: Backend CI
     runs-on: ubuntu-latest
 
