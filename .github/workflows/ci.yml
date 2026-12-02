@@ -10,48 +10,53 @@ on:
       - main
 
     jobs:
-      check:
+      frontend-ci:
+        name: Frontend CI
         runs-on: ubuntu latest
 
-    #frontend
-    frontend - ci:
+        steps:
+          - name: checkout source code
+            uses: action/checkout@v4
 
-    steps:
-      - name: checkout source code
-        uses: action/checkout@v4
+          - name: setup node.js
+            uses: actions/setup-node@v4
+            with:
+              node version: 22
 
-      - name: setup node.js
-        uses: actions/setup-node@v4
-        with:
-          node version: 22
+          - name: Install frontend dependencies
+            run: npm install
+            working-directory: ./frontend
 
-      - name: Install frontend dependencies
-        run: npm install
-        working-directory: ./frontend
-
-      - name: Run ESlint
-        run: npm start
+          - name: Run ESlint
+            run: npm start
 
     #backend
     backend - ci:
-      - name: setup node.js
-        uses: actions/setup-node@v4
-        with:
-          node version: 22
+      name: Backend CI
+      runs-on: ubuntu-latest
 
-      - name: Install backend dependencies
-        run: npm install
-        working-directory: ./backend
+      steps:
+        - name: Checkout source code
+          uses: actions/checkout@v4
 
-      - name: Start Backend
-        run: npm run dev
+        - name: setup node.js
+          uses: actions/setup-node@v4
+          with:
+            node version: 22
 
-      - name: check backend syntax
-        run: |
+        - name: Install backend dependencies
+          run: npm install
+          working-directory: ./backend
 
-          node --check server.js       
-          node --check config/
-          node --check routes/
-          node --check models/ 
-          node --check controllers/
-          node --check middleware/
+        - name: Start Backend
+          run: npm run dev
+
+        - name: check backend syntax
+          run: |
+
+            node --check server.js       
+            node --check config/
+            node --check routes/
+            node --check models/ 
+            node --check controllers/
+            node --check middleware/
