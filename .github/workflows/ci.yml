@@ -1,0 +1,60 @@
+name: Vehicle Intelligent System
+
+push:
+  branches:
+    - main
+
+pull_request:
+  branches:
+    - main
+
+jobs:
+
+#frontend
+frontend - ci:
+  runs-on: ubuntu latest
+
+  steps:
+    - name: checkout source code
+      uses: action/checkout@v4
+
+    - name: setup node.js
+      uses: actions/setup-node@v4
+      with:
+        node version: 22
+
+    - name: Install frontend dependencies
+      run: npm install
+      working-directory: ./frontend
+
+    - name: Run ESlint
+      run: npm start
+
+#backend
+backend - ci:
+  runs-on: ubuntu latest
+
+  steps:
+    - name: checkout source code
+      uses: actions/checkout@v4
+
+    - name: setup node.js
+      uses: actions/setup-node@v4
+      with:
+        node version: 22
+
+    - name: Install backend dependencies
+      run: npm install
+      working-directory: ./backend
+
+    - name: Start Backend
+      run: npm run dev
+
+    - name: check backend syntax
+      run: |
+        node --check server.js       
+        node --check config/
+        node --check routes/
+        node --check models/ 
+        node --check controllers/
+        node --check middleware/
