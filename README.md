@@ -1,6 +1,8 @@
-# Vehicle Intelligent System
+# Vehicle Intelligent System – Continuous Integration (CI)
 
 A web-based Vehicle Intelligent System developed using frontend and backend technologies. This project is organized into separate frontend and backend applications to support modular development and maintenance.
+
+This repository includes a GitHub Actions Continuous Integration (CI) workflow to automatically validate frontend and backend code whenever changes are pushed or pull requests are created.
 
 ## Project Structure
 
