@@ -1,5 +1,6 @@
 name: Vehicle Intelligent System
 
+on:
 push:
   branches:
     - main
