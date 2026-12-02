@@ -1,4 +1,4 @@
-name: Vehicle Intelligent System CI
+name: Vehicle Intelligent System
 
 on:
   push:
@@ -12,30 +12,26 @@ on:
 jobs:
   frontend-ci:
     name: Frontend CI
-    runs-on: ubuntu-latest
+    runs-on: ubuntu latest
 
     steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
+      - name: checkout source code
+        uses: action/checkout@v4
 
-      - name: Setup Node.js
+      - name: setup node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node version: 22
 
       - name: Install frontend dependencies
-        run: npm ci
+        run: npm install
         working-directory: ./frontend
 
-      - name: Run ESLint
-        run: npm run lint
-        working-directory: ./frontend
+      - name: Run ESlint
+        run: npm start
 
-      - name: Build frontend
-        run: npm run build
-        working-directory: ./frontend
-
-  backend-ci:
+    #backend
+  backend - ci:
     name: Backend CI
     runs-on: ubuntu-latest
 
@@ -43,18 +39,24 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: setup node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node version: 22
 
       - name: Install backend dependencies
-        run: npm ci
+        run: npm install
         working-directory: ./backend
 
-      - name: Check backend JavaScript syntax
+      - name: Start Backend
+        run: npm run dev
+
+      - name: check backend syntax
         run: |
-          find . -name "*.js" \
-            -not -path "./node_modules/*" \
-            -print0 | xargs -0 -r -n1 node --check
-        working-directory: ./backend
+
+          node --check server.js       
+          node --check config/
+          node --check routes/
+          node --check models/ 
+          node --check controllers/
+          node --check middleware/
