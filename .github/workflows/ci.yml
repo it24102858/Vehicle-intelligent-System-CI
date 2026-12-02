@@ -1,4 +1,4 @@
-name: Vehicle Intelligent System
+name: Vehicle Intelligent System CI
 
 on:
   push:
@@ -9,54 +9,52 @@ on:
     branches:
       - main
 
-    jobs:
-      frontend-ci:
-        name: Frontend CI
-        runs-on: ubuntu latest
+jobs:
+  frontend-ci:
+    name: Frontend CI
+    runs-on: ubuntu-latest
 
-        steps:
-          - name: checkout source code
-            uses: action/checkout@v4
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
 
-          - name: setup node.js
-            uses: actions/setup-node@v4
-            with:
-              node version: 22
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-          - name: Install frontend dependencies
-            run: npm install
-            working-directory: ./frontend
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: ./frontend
 
-          - name: Run ESlint
-            run: npm start
+      - name: Run ESLint
+        run: npm run lint
+        working-directory: ./frontend
 
-    #backend
-    backend - ci:
-      name: Backend CI
-      runs-on: ubuntu-latest
+      - name: Build frontend
+        run: npm run build
+        working-directory: ./frontend
 
-      steps:
-        - name: Checkout source code
-          uses: actions/checkout@v4
+  backend-ci:
+    name: Backend CI
+    runs-on: ubuntu-latest
 
-        - name: setup node.js
-          uses: actions/setup-node@v4
-          with:
-            node version: 22
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
 
-        - name: Install backend dependencies
-          run: npm install
-          working-directory: ./backend
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-        - name: Start Backend
-          run: npm run dev
+      - name: Install backend dependencies
+        run: npm ci
+        working-directory: ./backend
 
-        - name: check backend syntax
-          run: |
-
-            node --check server.js       
-            node --check config/
-            node --check routes/
-            node --check models/ 
-            node --check controllers/
-            node --check middleware/
+      - name: Check backend JavaScript syntax
+        run: |
+          find . -name "*.js" \
+            -not -path "./node_modules/*" \
+            -print0 | xargs -0 -r -n1 node --check
+        working-directory: ./backend
