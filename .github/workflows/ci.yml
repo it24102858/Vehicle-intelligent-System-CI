@@ -28,7 +28,8 @@ jobs:
         working-directory: ./frontend
 
       - name: Run ESlint
-        run: npm start
+        run: npm run lint
+        working-directory: ./frontend
 
     #backend
   backend-ci:
@@ -39,17 +40,14 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: setup node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node version: 22
 
       - name: Install backend dependencies
-        run: npm install
+        run: npm ci
         working-directory: ./backend
-
-      - name: Start Backend
-        run: npm start
 
       - name: Check backend JavaScript syntax
         run: |
