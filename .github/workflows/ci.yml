@@ -49,7 +49,7 @@ jobs:
         working-directory: ./backend
 
       - name: Start Backend
-        run: npm run dev
+        run: npm start
 
       - name: check backend syntax
         run: |
