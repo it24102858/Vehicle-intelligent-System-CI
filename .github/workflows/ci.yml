@@ -11,10 +11,10 @@ on:
 
     jobs:
       check:
+        runs-on: ubuntu latest
 
     #frontend
     frontend - ci:
-    runs-on: ubuntu latest
 
     steps:
       - name: checkout source code
