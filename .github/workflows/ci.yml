@@ -51,12 +51,9 @@ jobs:
       - name: Start Backend
         run: npm start
 
-      - name: check backend syntax
+      - name: Check backend JavaScript syntax
         run: |
-
-          node --check server.js       
-          node --check config/
-          node --check routes/
-          node --check models/ 
-          node --check controllers/
-          node --check middleware/
+          find . -name "*.js" \
+            -not -path "./node_modules/*" \
+            -print0 | xargs -0 -r -n1 node --check
+        working-directory: ./backend
